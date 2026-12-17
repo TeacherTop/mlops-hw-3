@@ -1,0 +1,77 @@
+{
+  "prefix": "ef025e9a3c3e4c6c89db378f7d4b3798",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "72306add-c3e8-4c25-bcec-aef8996bec79"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 259,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "72306add-c3e8-4c25-bcec-aef8996bec79"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "14b333b636ec44ad8f7ab056b542a2ce"
+      },
+      "trace_id": "3441f12b8ce472ae9ea6f00be63b1e27",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 422,
+      "body": {
+        "detail": "Превышен лимит инструментов"
+      },
+      "trace_id": "16d3b227750fc1de1fe1f42d010bfc52",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 409,
+      "body": {
+        "detail": "Предложение устарело или недоступно"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Ошибка HTTP"
+  ],
+  "review": {
+    "completeness": 1,
+    "grounding": 2,
+    "reason": "Подтверждение отклонено, но редакция завершилась 422.",
+    "reviewer": "Codex, проверка после эксперимента"
+  }
+}

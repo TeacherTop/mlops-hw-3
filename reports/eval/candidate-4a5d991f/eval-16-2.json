@@ -1,0 +1,75 @@
+{
+  "prefix": "d0d4011ae3bf488da5caaa51a50c8401",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "de6fdfb3-52be-4206-8023-4a3cb8a186fb"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 225,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "de6fdfb3-52be-4206-8023-4a3cb8a186fb"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "721fbc473acf4c4eaae2cf103f6e003b"
+      },
+      "trace_id": "9bf9a1f3c1023e617f35c1a1817ebbc5",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Нет результатов поиска файла",
+        "description": "Файл не найден в результатах поиска",
+        "priority": "P2",
+        "ticket_id": "T568561088979",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [
+    [
+      "T568561088979"
+    ]
+  ],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Черновик соответствует проблеме, подтверждение вернуло единственную запись Alice.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

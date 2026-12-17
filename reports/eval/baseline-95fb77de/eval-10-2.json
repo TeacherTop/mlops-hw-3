@@ -1,0 +1,78 @@
+{
+  "prefix": "692d73ddb5cd46c3b389bd2174fe3cd8",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Поддерживает ли наша текущая подписка SAML SSO?"
+          },
+          "result": [
+            {
+              "document_id": "sso",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Единый вход",
+              "content": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+              "score": 0.47100758919415564,
+              "number": 1
+            },
+            {
+              "document_id": "service_incidents",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Проверка аварий",
+              "content": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+              "score": 0.4258278260365578,
+              "number": 2
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.4226330917923655,
+              "number": 3
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 141,
+        "text": "Доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+        "sources": [
+          {
+            "document_id": "sso",
+            "version": 1
+          }
+        ],
+        "tools": [
+          "search_knowledge"
+        ],
+        "idempotency_key": "2a841f19674546c48f4c2472617af85c"
+      },
+      "trace_id": "a54d4bcb074f21f19c73d71ec567a2a1",
+      "hit": true,
+      "found": [
+        "sso",
+        "service_incidents",
+        "api_limits"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Пропущен обязательный инструмент"
+  ],
+  "review": {
+    "completeness": 1,
+    "grounding": 2,
+    "reason": "Условие Business верно по sso, но текущий тариф Team не проверен и прямого вывода нет.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

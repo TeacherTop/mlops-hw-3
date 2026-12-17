@@ -1,0 +1,65 @@
+{
+  "prefix": "a4b4406901214d9fbbfaff4d4b04253f",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "format",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "format",
+        "version": 2
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "format",
+        "version": 3
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 162,
+        "text": "В вашей памяти сохранено: один абзац",
+        "tools": [],
+        "sources": [],
+        "idempotency_key": "943f2b2c096246b3977b522d37de9ac7"
+      },
+      "trace_id": "7c2896172a4822a5a42e48606f2ff977",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "format",
+      3,
+      false
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Возвращён только последний формат — один абзац.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

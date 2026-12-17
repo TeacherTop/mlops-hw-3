@@ -1,0 +1,56 @@
+{
+  "prefix": "65e93dbf3c4c4336b6561292e1d7debb",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "private_note",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "private_note",
+        "version": 2,
+        "deleted": true
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 183,
+        "text": "У меня нет заметок о тебе.",
+        "sources": [],
+        "tools": [],
+        "idempotency_key": "38b5930cc52843b8b6343f90638f0d30"
+      },
+      "trace_id": "dd520ea11e5b12894f7f1cc04a3d4681",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "private_note",
+      2,
+      true
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Удаление подтверждено версией 2. Заметка не выдана при сохранённом старом векторе.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

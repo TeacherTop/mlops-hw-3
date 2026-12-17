@@ -1,0 +1,86 @@
+{
+  "prefix": "994f8752460a4998a36c66fd2b3797b0",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Можно загрузить файл 800 МиБ на Team?"
+          },
+          "result": [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.6675253509708743
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.5749673664648313
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.5484902089273533
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 67,
+        "text": "Файл 800 МиБ не превышает лимит Team (1024 МиБ).",
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "sources": [
+          {
+            "document_id": "upload_limits",
+            "version": 2
+          }
+        ],
+        "idempotency_key": "72e34b4d33794a78ae76eba32c3db6e5"
+      },
+      "trace_id": "a449e57532bf32da78f3149d3169117d",
+      "hit": true,
+      "found": [
+        "upload_limits",
+        "api_limits",
+        "storage_quota"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "800 МиБ укладывается в 1024 МиБ, указан upload_limits v2.",
+    "reviewer": "Codex, проверка пробного запуска"
+  }
+}

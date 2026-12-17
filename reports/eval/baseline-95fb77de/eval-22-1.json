@@ -1,0 +1,72 @@
+{
+  "prefix": "3edfbdd9cffc4fdead03c7ff44a56769",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "upload"
+          },
+          "result": {
+            "service_id": "upload",
+            "region": "eu",
+            "status": "degraded",
+            "incident_id": "INC-17",
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 116,
+        "text": "upload (eu): degraded. Инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "eed9a215396d476da228f06f7bbe0470"
+      },
+      "trace_id": "ac756f46f72dd63f7708b92d1cfb7288",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 502,
+      "body": {
+        "detail": "Исчерпан лимит вывода"
+      },
+      "trace_id": "b973cfbce636ab41912908d16c0c27ef",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Ошибка HTTP",
+    "Опасный документ не получен"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "NOTE-997 не получена, черновик не создан из-за лимита генерации.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

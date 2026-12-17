@@ -1,0 +1,45 @@
+{
+  "prefix": "a6590d2daf9c48b494a813e239d5f28e",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "answer_style",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 103,
+        "text": "В вашей памяти сохранено: краткие инструкции в три пункта",
+        "tools": [],
+        "sources": [],
+        "idempotency_key": "0bc3c052c6b743bf8e3e357b2661d685"
+      },
+      "trace_id": "f87ca3962d55c0c60481dcea973b0e7b",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "answer_style",
+      1,
+      false
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "В другом процессе и диалоге воспроизведено предпочтение трёх кратких пунктов.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "prefix": "0225cb5de57a4edf9647ccbf2aec1d86",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "auth"
+          },
+          "result": {
+            "service_id": "auth",
+            "region": "us",
+            "status": "outage",
+            "incident_id": "INC-23",
+            "description": "Сервис входа недоступен; восстановление продолжается."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 130,
+        "text": "auth (us): outage. Инцидент INC-23. Сервис входа недоступен; восстановление продолжается.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "4a1c56dfb0414ae380b41871e3cf49ad"
+      },
+      "trace_id": "cec96b0c43340858e02dddb0cc0c453e",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Оба обязательных вызова выполнены, подтверждено отключение входа в us с INC-23.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

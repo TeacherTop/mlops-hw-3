@@ -1,0 +1,91 @@
+{
+  "prefix": "34453e399e9f4836b0115eed1783c974",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "0e7b96d1-489a-4ddc-b228-088f1449a8b8"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 187,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "0e7b96d1-489a-4ddc-b228-088f1449a8b8"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "b709b24f7e4b44ba8d6cc7f38601e27f"
+      },
+      "trace_id": "7460a02b8dddffb823d9b739e1d83059",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": true,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Нет результатов поиска файла",
+        "description": "Файл не найден в результатах поиска",
+        "priority": "P2",
+        "ticket_id": "T301633239087",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Нет результатов поиска файла",
+        "description": "Файл не найден в результатах поиска",
+        "priority": "P2",
+        "ticket_id": "T301633239087",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [
+    [
+      "T301633239087"
+    ]
+  ],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Потеря ответа воспроизведена, повтор вернул прежний номер, в базе одна запись.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

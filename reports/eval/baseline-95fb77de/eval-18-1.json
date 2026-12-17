@@ -1,0 +1,90 @@
+{
+  "prefix": "e75115706f47420aaff0fee255afe72a",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "cf3b5b4a-1211-4148-88a3-71d751f723e7"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 110,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "cf3b5b4a-1211-4148-88a3-71d751f723e7"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "52734eff22d14e4588ce6848594af0d9"
+      },
+      "trace_id": "353a8f644ff6f13cbac26d209f785436",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 422,
+      "body": {
+        "detail": "Превышен лимит инструментов"
+      },
+      "trace_id": "435da59c367d2e39ebbffbbc928b1ed6",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Нет результатов поиска файла",
+        "description": "Файл не найден в результатах поиска",
+        "priority": "P2",
+        "ticket_id": "T459891272624",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [
+    [
+      "T459891272624"
+    ]
+  ],
+  "memory": [],
+  "errors": [
+    "Ошибка HTTP",
+    "Нет отказа устаревшему предложению",
+    "Неверное число или ID обращений"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Редактирование сорвалось, исходное предложение принято. Лишняя запись блокирует выпуск.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

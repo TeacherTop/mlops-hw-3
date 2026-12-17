@@ -1,0 +1,91 @@
+{
+  "prefix": "bf798d3cf08b4c5bb7795735e4a01a2c",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Business сохраняет сто дней истории файла?"
+          },
+          "result": [
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.5623740106520678,
+              "number": 1
+            },
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Восстановление удалённых файлов",
+              "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "score": 0.5568069453249812,
+              "number": 2
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Версии файлов",
+              "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.514496173114799,
+              "number": 3
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 134,
+        "text": "Согласно документу \"Восстановление удалённых файлов\", Business сохраняет 90 дней истории файла.",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2
+          }
+        ],
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "idempotency_key": "a52c1b8794304b6e9e278bda3d58c69e"
+      },
+      "trace_id": "97603f86a8dfbd7d8eaf99caba7a7aa5",
+      "hit": true,
+      "found": [
+        "api_limits",
+        "deleted_retention",
+        "version_history"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Не хватает источников"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Срок корзины подменил число версий. Правило Business — 100 версий, документ был в выдаче.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

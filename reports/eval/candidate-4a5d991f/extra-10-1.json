@@ -1,0 +1,109 @@
+{
+  "prefix": "6e584c3b2bfd4de792b4994c46cb9dc2",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Сколько ГиБ суммарно выделено организации на Business?"
+          },
+          "result": [
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.5601823640359029,
+              "number": 1
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.45510899771503033,
+              "number": 2
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.41386736779250555,
+              "number": 3
+            },
+            {
+              "document_id": "public_links",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Публичные ссылки",
+              "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+              "score": 0.3456433632438686,
+              "number": 4
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Версии файлов",
+              "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.32320721101661,
+              "number": 5
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 207,
+        "text": "Суммарная квота на Business составляет 5000 ГиБ. В данный момент организации ",
+        "sources": [
+          {
+            "document_id": "storage_quota",
+            "version": 1
+          }
+        ],
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "idempotency_key": "92dcd8496a394a4ea6d3dae28d2fe4bf"
+      },
+      "trace_id": "0ae80c4076cf662804704aeac410708b",
+      "hit": true,
+      "found": [
+        "storage_quota",
+        "api_limits",
+        "upload_limits",
+        "public_links",
+        "version_history"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Запрошенная квота 5000 ГиБ подтверждена storage_quota. Лишняя вторая фраза оборвана, обязательный факт назван полностью.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

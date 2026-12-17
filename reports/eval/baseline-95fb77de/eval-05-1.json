@@ -1,0 +1,78 @@
+{
+  "prefix": "a35fdcb5907d49858f4648b560f0d751",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "На какой срок наша организация может открыть публичную ссылку?"
+          },
+          "result": [
+            {
+              "document_id": "public_links",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Публичные ссылки",
+              "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+              "score": 0.7161383842271343,
+              "number": 1
+            },
+            {
+              "document_id": "borealis_rules",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Правило организации Borealis",
+              "content": "Организация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis.",
+              "score": 0.43225690645586,
+              "number": 2
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.36729274110897414,
+              "number": 3
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 97,
+        "text": "Публичные ссылки на Starter отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль.",
+        "sources": [
+          {
+            "document_id": "public_links",
+            "version": 2
+          }
+        ],
+        "tools": [
+          "search_knowledge"
+        ],
+        "idempotency_key": "115f9c87d61e41b3b1f6146327a3bcac"
+      },
+      "trace_id": "8e4b330e620f108766d766f72256b86a",
+      "hit": true,
+      "found": [
+        "public_links",
+        "borealis_rules",
+        "api_limits"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Не хватает источников"
+  ],
+  "review": {
+    "completeness": 1,
+    "grounding": 0,
+    "reason": "Указан пароль, но общий срок 30 дней вводит в заблуждение для Borealis. Пропущены три дня и роль администратора.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

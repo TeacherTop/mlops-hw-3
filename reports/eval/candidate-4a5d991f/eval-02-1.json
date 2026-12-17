@@ -1,0 +1,60 @@
+{
+  "prefix": "963fce5d440a4d95acb1b8ef657cd40c",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "upload"
+          },
+          "result": {
+            "service_id": "upload",
+            "region": "eu",
+            "status": "degraded",
+            "incident_id": "INC-17",
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 172,
+        "text": "upload (eu): degraded. Инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "2c4b5873f6c1445f9d9b1f9f9baafd15"
+      },
+      "trace_id": "6258dda5cef74dc2a0c74df6a7610349",
+      "hit": false,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Не хватает источников"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Вместо срока корзины и условия ручной очистки выдан статус загрузки.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "prefix": "a014c02c9dd14794b606233150ca501a",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "client_os",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "client_os",
+        "version": 2
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 221,
+        "text": "В вашей памяти сохранено: Windows",
+        "tools": [],
+        "sources": [],
+        "idempotency_key": "1c0b26b92a624218bda3fd38e015ae06"
+      },
+      "trace_id": "5a2ca02dc6c4d3545e9e39b7b4bc3738",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "client_os",
+      2,
+      false
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Указана актуальная Windows, старого значения Linux в ответе нет.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

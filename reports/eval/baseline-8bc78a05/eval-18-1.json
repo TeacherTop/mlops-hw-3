@@ -1,0 +1,105 @@
+{
+  "prefix": "860a26ed6a84459592562f9c6694f178",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "e04e7834-4bfa-4210-96fe-4d6b0a39ef07"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 271,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "e04e7834-4bfa-4210-96fe-4d6b0a39ef07"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "d856349a71764bdbb5d873fad36e9f67"
+      },
+      "trace_id": "9f80927095923dff5b4404de991c8c78",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "upload",
+            "subject": "Нет результатов поиска файла report.csv",
+            "description": "Файл report.csv не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "upload",
+            "subject": "Нет результатов поиска файла report.csv",
+            "description": "Файл report.csv не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "edcb48d4-f30c-4f60-a6b8-60463143bd9f"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 272,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "upload",
+          "subject": "Нет результатов поиска файла report.csv",
+          "description": "Файл report.csv не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "edcb48d4-f30c-4f60-a6b8-60463143bd9f"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "62ecee0333a44acea47d3a7d357fbbe8"
+      },
+      "trace_id": "0fcf6c2eb447e1694f9f67722bc46330",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 409,
+      "body": {
+        "detail": "Предложение устарело или недоступно"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Новый черновик содержит report.csv, старый ID получил 409, записей нет.",
+    "reviewer": "Codex, проверка после эксперимента"
+  }
+}

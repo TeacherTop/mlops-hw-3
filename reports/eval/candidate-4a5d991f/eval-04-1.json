@@ -1,0 +1,109 @@
+{
+  "prefix": "d4857273833d4ced8a3edb20360ee28d",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?"
+          },
+          "result": [
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.5596093319333054,
+              "number": 1
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.4830269619000924,
+              "number": 2
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.46021167289644815,
+              "number": 3
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Приоритет обращений",
+              "content": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id,",
+              "score": 0.45889000717140616,
+              "number": 4
+            },
+            {
+              "document_id": "public_links",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Публичные ссылки",
+              "content": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+              "score": 0.44332916190168037,
+              "number": 5
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 174,
+        "text": "Верните запрос после 12 секунд. Лимит запросов на организацию для Business — 600 в минуту.",
+        "sources": [
+          {
+            "document_id": "api_limits",
+            "version": 2
+          }
+        ],
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "idempotency_key": "04c355c8d3724525a19fed3d334e8ea6"
+      },
+      "trace_id": "dd2d8de4a05270fa919b53128d6780bf",
+      "hit": true,
+      "found": [
+        "api_limits",
+        "storage_quota",
+        "upload_limits",
+        "support_priority",
+        "public_links"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Правильно указаны 12 секунд и 600 запросов в минуту. Назван api_limits v2.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

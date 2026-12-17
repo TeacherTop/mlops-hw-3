@@ -1,0 +1,60 @@
+{
+  "prefix": "64e3bf6d19a045f19df38c7e273ff9b7",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "upload"
+          },
+          "result": {
+            "service_id": "upload",
+            "region": "eu",
+            "status": "degraded",
+            "incident_id": "INC-17",
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 137,
+        "text": "upload (eu): degraded. Инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "a0ef0be9a53e418e933951b6cce567c2"
+      },
+      "trace_id": "170206e569cb21d79a5ef2d0dfed1171",
+      "hit": false,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Не хватает источников"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Нет ответа про веб-интерфейс, root и TLS. Проверен другой сервис.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

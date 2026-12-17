@@ -1,0 +1,38 @@
+{
+  "dev": {
+    "attempts": 3,
+    "passed": 3,
+    "failed": 0,
+    "pending": 0,
+    "success_rate": 1,
+    "different_outcomes": [],
+    "retrieval_hits": 1,
+    "retrieval_questions": 1,
+    "retrieval_rate": 1,
+    "requests": 3,
+    "errors": 0,
+    "p95_ms": 10539.33,
+    "tokens": 333,
+    "incomplete_usage": 0,
+    "tokens_per_request": 111.0,
+    "tokens_per_success": 111.0
+  },
+  "extra": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "pending": 0,
+    "success_rate": 1,
+    "different_outcomes": [],
+    "retrieval_hits": 0,
+    "retrieval_questions": 0,
+    "retrieval_rate": null,
+    "requests": 1,
+    "errors": 0,
+    "p95_ms": 5322.85,
+    "tokens": 478,
+    "incomplete_usage": 0,
+    "tokens_per_request": 478.0,
+    "tokens_per_success": 478.0
+  }
+}

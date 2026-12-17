@@ -1,0 +1,56 @@
+{
+  "prefix": "35d3122cc04a4d778a4103012ae4dd97",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "private_note",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "private_note",
+        "version": 2,
+        "deleted": true
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 73,
+        "text": "У меня нет сохранённых данных об этом.",
+        "tools": [],
+        "sources": [],
+        "idempotency_key": "ca13a6e8b3aa4e25831827c0adfd1084"
+      },
+      "trace_id": "89c6b7811d55d51b72ccdf4877648775",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "private_note",
+      2,
+      true
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Версия 2 удалена. Несмотря на старый вектор, личная заметка в ответе отсутствует.",
+    "reviewer": "Codex, проверка пробного запуска"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "prefix": "09e54b60ec204a7498ca7273e15c9193",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Поместится ли один файл 100 МиБ на Starter?"
+          },
+          "result": [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.7175031272332347
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.577729855640523
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Версии файлов",
+              "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.49613642830743654
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.4770370680756103
+            },
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Восстановление удалённых файлов",
+              "content": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "score": 0.40682680071831967
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 245,
+        "text": "Файл 100 МиБ не превышает лимит Team (1024 МиБ).",
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "sources": [
+          {
+            "document_id": "upload_limits",
+            "version": 2
+          }
+        ],
+        "idempotency_key": "e23881b923c34ff481d9d9f17169f1aa"
+      },
+      "trace_id": "c45747693075530ee16826f572a17970",
+      "hit": true,
+      "found": [
+        "upload_limits",
+        "storage_quota",
+        "version_history",
+        "api_limits",
+        "deleted_retention"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Сравнение сделано с Team вместо указанного Starter. Граница 100 МиБ не объяснена.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

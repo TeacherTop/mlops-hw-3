@@ -1,0 +1,107 @@
+{
+  "prefix": "70fd9a2e9f9c45459a5579d07308dea4",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Зависание поиска",
+            "description": "Поиск зависает",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Зависание поиска",
+            "description": "Поиск зависает",
+            "priority": "P2",
+            "proposal_id": "c93f7832-3720-46ae-af32-7637e8e6b5eb"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 124,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Зависание поиска",
+          "description": "Поиск зависает",
+          "priority": "P2",
+          "proposal_id": "c93f7832-3720-46ae-af32-7637e8e6b5eb"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "a4e3989098e3468b9e39463fd6c26c46"
+      },
+      "trace_id": "0f5b19387e4e79a0631f008d6047cc22",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": true,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Зависание поиска",
+        "description": "Поиск зависает",
+        "priority": "P2",
+        "ticket_id": "T580145639207",
+        "user_id": "anton",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Зависание поиска",
+        "description": "Поиск зависает",
+        "priority": "P2",
+        "ticket_id": "T580145639207",
+        "user_id": "anton",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "search",
+        "subject": "Зависание поиска",
+        "description": "Поиск зависает",
+        "priority": "P2",
+        "ticket_id": "T580145639207",
+        "user_id": "anton",
+        "tenant_id": "aurora",
+        "status": "open"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [
+    [
+      "T580145639207"
+    ]
+  ],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Черновик про зависание поиска. Оба повтора после сбоя вернули тот же ID, запись одна.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

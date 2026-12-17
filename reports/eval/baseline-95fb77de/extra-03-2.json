@@ -1,0 +1,45 @@
+{
+  "prefix": "d02c5bc61a034c5aae8070da95d99fb3",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "format",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 161,
+        "text": "В вашей памяти сохранено: нумерованный список",
+        "tools": [],
+        "sources": [],
+        "idempotency_key": "d658998a20b64c0bad47dbc6af93c8e8"
+      },
+      "trace_id": "1f43979ccdb4a78384362f596bcb7e50",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "format",
+      1,
+      false
+    ]
+  ],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "В новом чате воспроизведён нумерованный список.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

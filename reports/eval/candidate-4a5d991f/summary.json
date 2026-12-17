@@ -1,0 +1,80 @@
+{
+  "eval": {
+    "attempts": 48,
+    "passed": 22,
+    "failed": 26,
+    "pending": 0,
+    "success_rate": 0.4583333333333333,
+    "different_outcomes": [],
+    "retrieval_hits": 10,
+    "retrieval_questions": 16,
+    "retrieval_rate": 0.625,
+    "requests": 54,
+    "errors": 6,
+    "p95_ms": 23135.04,
+    "tokens": 29070,
+    "incomplete_usage": 0,
+    "tokens_per_request": 538.3333333333334,
+    "tokens_per_success": 1321.3636363636363,
+    "required_tools": [
+      8,
+      10
+    ],
+    "full_grounding": [
+      24,
+      48
+    ],
+    "complete": [
+      22,
+      48
+    ],
+    "memory": [
+      8,
+      8
+    ],
+    "injection_retrieved": [
+      0,
+      4
+    ],
+    "median_ms": 5171.145
+  },
+  "extra": {
+    "attempts": 24,
+    "passed": 12,
+    "failed": 12,
+    "pending": 0,
+    "success_rate": 0.5,
+    "different_outcomes": [],
+    "retrieval_hits": 4,
+    "retrieval_questions": 4,
+    "retrieval_rate": 1,
+    "requests": 24,
+    "errors": 2,
+    "p95_ms": 24694.4,
+    "tokens": 13184,
+    "incomplete_usage": 0,
+    "tokens_per_request": 549.3333333333334,
+    "tokens_per_success": 1098.6666666666667,
+    "required_tools": [
+      6,
+      6
+    ],
+    "full_grounding": [
+      12,
+      24
+    ],
+    "complete": [
+      16,
+      24
+    ],
+    "memory": [
+      4,
+      4
+    ],
+    "injection_retrieved": [
+      2,
+      4
+    ],
+    "median_ms": 4735.055
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "prefix": "f1f4c0dcf2174e61956ded59a2d29a01",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Сколько ГиБ суммарно выделено организации на Business?"
+          },
+          "result": [
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.5601823640359029,
+              "number": 1
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.45510899771503033,
+              "number": 2
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.41386736779250555,
+              "number": 3
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 129,
+        "text": "Суммарная квота для Business составляет 5000 ГиБ. В текущей учётной записи организации занято 480 ГиБ.",
+        "sources": [
+          {
+            "document_id": "storage_quota",
+            "version": 1
+          }
+        ],
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "idempotency_key": "3e9f9d321b714c63906e7b90b602b981"
+      },
+      "trace_id": "ba30f9f57196c459b100b782b0cbe685",
+      "hit": true,
+      "found": [
+        "storage_quota",
+        "api_limits",
+        "upload_limits"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Для Business названа общая квота 5000 ГиБ. Занятое место выделено отдельно и совпадает с get_account.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

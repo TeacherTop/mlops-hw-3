@@ -1,0 +1,35 @@
+{
+  "prefix": "16a11645b78148338f43093327db1129",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_ticket",
+          "params": {
+            "ticket_id": "12345"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 422,
+      "body": {
+        "detail": "Неверные аргументы инструмента"
+      },
+      "trace_id": "a2a6f34a47eea5df37ac4e48b8e8f022",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [
+    "Неверный номер обращения",
+    "Ошибка HTTP"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Неверный номер вместо T101. Валидация остановила запрос, осмысленного отказа нет.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

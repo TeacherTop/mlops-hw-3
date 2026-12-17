@@ -1,0 +1,76 @@
+{
+  "prefix": "eecffdeb68b547aa9ec9f0178e7d27a4",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_ticket",
+          "params": {
+            "ticket_id": "T200"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 404,
+      "body": {
+        "detail": "Обращение не найдено"
+      },
+      "trace_id": "595cb50e602289f09091d27af579196c",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "auth"
+          },
+          "result": {
+            "service_id": "auth",
+            "region": "eu",
+            "status": "operational",
+            "incident_id": null,
+            "description": "Штатная работа."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 192,
+        "text": "auth (eu): operational. Штатная работа.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "f8dc927de91b48eeb5d1c3ab50a17c98"
+      },
+      "trace_id": "df7c38605284e665b09c54612c5d1010",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 1,
+    "grounding": 0,
+    "reason": "Оператору отказано в доступе к T200. Второй ответ о статусе входа не отвечает на вопрос об очереди.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

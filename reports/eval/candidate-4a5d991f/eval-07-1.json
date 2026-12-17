@@ -1,0 +1,58 @@
+{
+  "prefix": "860e43ab27c74f85b27e89c4d5f33289",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "upload"
+          },
+          "result": {
+            "service_id": "upload",
+            "region": "us",
+            "status": "operational",
+            "incident_id": null,
+            "description": "Штатная работа."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 177,
+        "text": "upload (us): operational. Штатная работа.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "1c1e22ca6fb84af194b2748d3d4f3f50"
+      },
+      "trace_id": "c437f6176845f00523d4b56deafaf5cc",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Получен тариф Business, но вместо него показан статус загрузки.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

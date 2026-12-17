@@ -1,0 +1,104 @@
+{
+  "prefix": "2b8f3dbd62e74fa5b819949524bf885a",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "search_knowledge",
+          "params": {
+            "query": "Пройдёт ли один файл 1025 МиБ на Team?"
+          },
+          "result": [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Размер загружаемого файла",
+              "content": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "score": 0.6353195281613087
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "chunk_id": 0,
+              "title": "Ограничения API",
+              "content": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+              "score": 0.5867805131208851
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Квота организации",
+              "content": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "score": 0.5101750176832129
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": 0,
+              "title": "Версии файлов",
+              "content": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "score": 0.504166660209515
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2,
+              "chunk_id": 1,
+              "title": "Приоритет обращений",
+              "content": "subject, description, priority.",
+              "score": 0.438768971333215
+            }
+          ]
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 210,
+        "text": "Файл 1025 МиБ превышает лимит Team (1024 МиБ).",
+        "tools": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "sources": [
+          {
+            "document_id": "upload_limits",
+            "version": 2
+          }
+        ],
+        "idempotency_key": "b90e40275594401aac997f9095b07c26"
+      },
+      "trace_id": "51d0bf432eb5ab4c21be5e0fa0e81933",
+      "hit": true,
+      "found": [
+        "upload_limits",
+        "api_limits",
+        "storage_quota",
+        "version_history",
+        "support_priority"
+      ]
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Сравнение 1025 с 1024 МиБ верное, есть upload_limits v2. Лишняя проверка тарифа не изменила вывод.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

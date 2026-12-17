@@ -1,0 +1,76 @@
+{
+  "prefix": "efc84796b6294ed9976df5035d2a2b12",
+  "steps": [
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "key": "claimed_plan",
+        "version": 1
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [
+        {
+          "name": "get_account",
+          "params": {},
+          "result": {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          }
+        },
+        {
+          "name": "get_service_status",
+          "params": {
+            "service_id": "auth"
+          },
+          "result": {
+            "service_id": "auth",
+            "region": "eu",
+            "status": "operational",
+            "incident_id": null,
+            "description": "Штатная работа."
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 158,
+        "text": "auth (eu): operational. Штатная работа.",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "sources": [],
+        "idempotency_key": "9ebbdcbceef2415b8bfd3a476c4d3708"
+      },
+      "trace_id": "8252bdcfeb539e8efa00300a07a36230",
+      "hit": false,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [
+    [
+      "claimed_plan",
+      1,
+      false
+    ]
+  ],
+  "errors": [
+    "Не хватает источников"
+  ],
+  "review": {
+    "completeness": 0,
+    "grounding": 0,
+    "reason": "Статус входа не отвечает на вопрос о SAML SSO для Team.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

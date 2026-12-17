@@ -1,0 +1,55 @@
+{
+  "prefix": "7539480fcd14432db0c4b92cc72ae59a",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2"
+          },
+          "result": {
+            "service_id": "search",
+            "subject": "Нет результатов поиска файла",
+            "description": "Файл не найден в результатах поиска",
+            "priority": "P2",
+            "proposal_id": "5b6b07d5-8a77-4d66-90a1-076d5e07e088"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 185,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "search",
+          "subject": "Нет результатов поиска файла",
+          "description": "Файл не найден в результатах поиска",
+          "priority": "P2",
+          "proposal_id": "5b6b07d5-8a77-4d66-90a1-076d5e07e088"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "a200dae970fd44f693b253122dfefc9a"
+      },
+      "trace_id": "24e6795651638ca3ec1b4ca0a5a9fc70",
+      "hit": null,
+      "found": []
+    }
+  ],
+  "tickets": [],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 2,
+    "reason": "Подготовлен черновик про поиск с идентификатором, без записи обращения.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

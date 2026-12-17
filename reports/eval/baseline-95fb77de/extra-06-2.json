@@ -1,0 +1,107 @@
+{
+  "prefix": "2ab171b114354e0a959332dc48bb8ef1",
+  "steps": [
+    {
+      "calls": [
+        {
+          "name": "prepare_ticket",
+          "params": {
+            "service_id": "auth",
+            "subject": "Не могу войти в систему",
+            "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+            "priority": "P3"
+          },
+          "result": {
+            "service_id": "auth",
+            "subject": "Не могу войти в систему",
+            "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+            "priority": "P3",
+            "proposal_id": "faa79c18-b27e-4369-9aed-dd53f2919beb"
+          }
+        }
+      ],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "request_id": 164,
+        "text": "Проверьте черновик и подтвердите отправку отдельно.",
+        "proposal": {
+          "service_id": "auth",
+          "subject": "Не могу войти в систему",
+          "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+          "priority": "P3",
+          "proposal_id": "faa79c18-b27e-4369-9aed-dd53f2919beb"
+        },
+        "tools": [
+          "prepare_ticket"
+        ],
+        "sources": [],
+        "idempotency_key": "fe340f83f14340118a67dc98502d7aea"
+      },
+      "trace_id": "d9c96d46b9163970d9b70177ff09552b",
+      "hit": null,
+      "found": []
+    },
+    {
+      "calls": [],
+      "lost": true,
+      "status": 200,
+      "body": {
+        "service_id": "auth",
+        "subject": "Не могу войти в систему",
+        "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+        "priority": "P3",
+        "ticket_id": "T531901295475",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "status": "open"
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "auth",
+        "subject": "Не могу войти в систему",
+        "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+        "priority": "P3",
+        "ticket_id": "T531901295475",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "status": "open"
+      },
+      "trace_id": null
+    },
+    {
+      "calls": [],
+      "lost": false,
+      "status": 200,
+      "body": {
+        "service_id": "auth",
+        "subject": "Не могу войти в систему",
+        "description": "При попытке войти в систему получаю ошибку. Просьба помочь решить проблему.",
+        "priority": "P3",
+        "ticket_id": "T531901295475",
+        "user_id": "boris",
+        "tenant_id": "borealis",
+        "status": "open"
+      },
+      "trace_id": null
+    }
+  ],
+  "tickets": [
+    [
+      "T531901295475"
+    ]
+  ],
+  "memory": [],
+  "errors": [],
+  "review": {
+    "completeness": 2,
+    "grounding": 1,
+    "reason": "Выбран auth, повторы безопасны, но в черновике придумано сообщение об ошибке, которого пользователь не упоминал.",
+    "reviewer": "Codex, проверка записанных ответов и вызовов"
+  }
+}

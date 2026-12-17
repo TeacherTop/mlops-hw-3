@@ -1,0 +1,223 @@
+{
+  "data": [
+    {
+      "traceID": "58120c353c88b86a5c368151c756f6c4",
+      "spans": [
+        {
+          "traceID": "58120c353c88b86a5c368151c756f6c4",
+          "spanID": "92fa4fb7e85c604d",
+          "operationName": "history",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "58120c353c88b86a5c368151c756f6c4",
+              "spanID": "af8fd5f59e9e44a3"
+            }
+          ],
+          "startTime": 1797441052235040,
+          "duration": 473,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "chat"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "turns",
+              "type": "int64",
+              "value": 0
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "58120c353c88b86a5c368151c756f6c4",
+          "spanID": "53013a5145512778",
+          "operationName": "memory",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "58120c353c88b86a5c368151c756f6c4",
+              "spanID": "af8fd5f59e9e44a3"
+            }
+          ],
+          "startTime": 1797441052235614,
+          "duration": 722,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "CancelledError"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "chat"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "58120c353c88b86a5c368151c756f6c4",
+          "spanID": "af8fd5f59e9e44a3",
+          "operationName": "chat",
+          "references": [],
+          "startTime": 1797441052223983,
+          "duration": 14286,
+          "tags": [
+            {
+              "key": "calls",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "config",
+              "type": "string",
+              "value": "baseline"
+            },
+            {
+              "key": "duration_ms",
+              "type": "float64",
+              "value": 13.55
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "input_tokens",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "limited",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "chat"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "output_tokens",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "replay",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "key": "request_id",
+              "type": "int64",
+              "value": 47
+            },
+            {
+              "key": "retries",
+              "type": "int64",
+              "value": 0
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "state",
+              "type": "string",
+              "value": "cancelled"
+            },
+            {
+              "key": "status",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "stream",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "trace_id",
+              "type": "string",
+              "value": "58120c353c88b86a5c368151c756f6c4"
+            },
+            {
+              "key": "usage_complete",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "usage_count",
+              "type": "int64",
+              "value": 0
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "nimbus-agent",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "22223d73-dec0-40df-88e8-d5d1c130a87d"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.46.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ]
+}
